@@ -3,93 +3,57 @@
 <html lang="az">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GameStation Store</title>
 <style>
-:root{--bg:#090811;--panel:#151322;--purple:#8955ff;--text:#f5f2ff;--muted:#aaa5bd}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+body{margin:0;background:#090811;color:#f5f2ff;font-family:Arial}
+.hidden{display:none!important}
 button,input{font:inherit}
 button{cursor:pointer;border:0}
-.hidden{display:none!important}
-#auth{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 20%,#30205b,#090811 65%)}
-.auth-card{width:min(420px,100%);background:#171426;padding:32px;border:1px solid #38304f;border-radius:22px}
-.logo{font-size:27px;font-weight:900;letter-spacing:1px}
-.logo span{color:#a77aff}
-.subtitle{color:var(--muted);margin:12px 0 25px}
-input{width:100%;padding:14px;margin:7px 0;background:#0e0c18;color:white;border:1px solid #39334c;border-radius:10px;outline:none}
-input:focus{border-color:var(--purple)}
-.btn{width:100%;padding:14px;border-radius:10px;background:var(--purple);color:white;font-weight:bold;margin-top:10px}
-.btn.secondary{background:#29243a;border:1px solid #49415f}
-.small{color:var(--muted);font-size:13px;text-align:center;margin-top:18px}
-.small a{color:#b99aff;cursor:pointer}
-.error{color:#ff8585;font-size:13px;margin-top:10px}
-#language{min-height:100vh;display:grid;place-items:center;padding:20px}
-.lang-card{width:min(430px,100%);background:var(--panel);padding:30px;border-radius:20px;text-align:center}
-.lang-option{display:block;width:100%;padding:17px;margin:10px 0;background:#242037;color:white;border-radius:12px}
-.lang-option:hover{background:#49317b}
-header{height:76px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292438;background:#100e19;position:sticky;top:0;z-index:5}
-nav{display:flex;gap:25px;align-items:center}
-nav a{color:#d5d0e1;text-decoration:none;font-size:14px;cursor:pointer}
-nav a:hover{color:#b99aff}
-.header-right{display:flex;gap:12px;align-items:center}
-.header-right button{background:#28233a;color:white;padding:10px 15px;border-radius:9px}
-main{max-width:1450px;margin:auto;padding:30px 5%}
-.hero{min-height:250px;border-radius:20px;padding:35px;display:flex;align-items:center;background:linear-gradient(100deg,#241442,#52318c 55%,#171126);margin-bottom:28px;overflow:hidden}
-.hero h1{font-size:clamp(30px,5vw,52px);margin:0 0 12px}
-.hero p{color:#ded4f5;max-width:480px;line-height:1.6}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin:25px 0}
-.section-head h2{margin:0;font-size:24px}
-.content{display:grid;grid-template-columns:190px 1fr;gap:25px}
-.sidebar{background:var(--panel);padding:20px;border-radius:15px;height:max-content}
-.sidebar h3{font-size:15px;margin:0 0 15px}
-.filter{display:block;color:#c5bfd5;padding:10px 0;cursor:pointer;font-size:14px}
-.filter.active{color:#b99aff}
+#auth,#language{min-height:100vh;display:grid;place-items:center;padding:20px;background:#100c1d}
+.auth-card,.lang-card{width:min(430px,100%);background:#171426;padding:30px;border:1px solid #38304f;border-radius:20px}
+.logo{font-size:27px;font-weight:900}.logo span{color:#a77aff}
+input{width:100%;padding:14px;margin:7px 0;background:#0e0c18;color:white;border:1px solid #39334c;border-radius:10px}
+.btn{padding:13px;background:#8050ed;color:white;border-radius:9px;margin-top:10px}
+.full{width:100%}
+.secondary{background:#302841}
+.lang-option{width:100%;padding:16px;margin:8px 0;background:#29243a;color:white;border-radius:10px}
+header{height:70px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#151122;position:sticky;top:0;z-index:5}
+.header-right{display:flex;gap:10px}
+.header-right button{background:#302841;color:white;padding:10px;border-radius:8px}
+main{max-width:1400px;margin:auto;padding:30px 5%}
+.hero{padding:40px;border-radius:18px;background:linear-gradient(110deg,#241442,#52318c);margin-bottom:25px}
+.hero h1{font-size:clamp(28px,5vw,48px);margin:0}
+.hero p{color:#ded4f5}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 .games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.game{background:#171522;border:1px solid #2b263a;border-radius:14px;overflow:hidden;transition:.2s}
-.game:hover{transform:translateY(-4px);border-color:#7651c1}
-.cover{width:100%;aspect-ratio:3/4;object-fit:cover;background:#292438;display:block}
+.game{background:#171522;border:1px solid #302a40;border-radius:13px;overflow:hidden}
+.cover{width:100%;aspect-ratio:3/4;object-fit:cover;background:#292438}
 .game-info{padding:13px}
-.game h3{font-size:15px;margin:0 0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.category{font-size:12px;color:var(--muted)}
+.game h3{margin:0 0 8px}
+.muted{color:#aaa5bd;font-size:13px}
 .price{font-weight:bold;margin:12px 0}
-.old{font-size:12px;color:#888;text-decoration:line-through;margin-left:7px}
-.buy{background:#7544db;color:white;padding:10px;border-radius:8px;width:100%;font-weight:bold}
-.empty{color:var(--muted);padding:30px;text-align:center;grid-column:1/-1}
-footer{padding:35px 5%;border-top:1px solid #292438;color:#898399;text-align:center;margin-top:50px}
-
-/* Oyun detalları */
-#gameModal{position:fixed;inset:0;z-index:20;background:#05040bdc;display:none;place-items:center;padding:18px}
+.buy{width:100%;padding:11px;background:#7544db;color:white;border-radius:8px}
+.sidebar{display:flex;gap:15px;flex-wrap:wrap;margin:20px 0}
+.filter{color:#c5bfd5;cursor:pointer;padding:8px}
+.filter.active{color:#b99aff}
+.empty{padding:30px;text-align:center;color:#aaa5bd;grid-column:1/-1}
+footer{text-align:center;padding:30px;color:#898399}
+#gameModal{display:none;position:fixed;inset:0;background:#05040bdc;z-index:20;place-items:center;padding:15px}
 #gameModal.open{display:grid}
-.modal-card{width:min(760px,100%);max-height:90vh;overflow:auto;background:#171522;border:1px solid #40345e;border-radius:18px;padding:22px;position:relative}
-.modal-close{position:absolute;right:15px;top:12px;background:#30283f;color:white;border-radius:8px;padding:8px 12px}
-.modal-content{display:grid;grid-template-columns:minmax(130px,240px) 1fr;gap:22px;margin-top:22px}
-.modal-cover{width:100%;border-radius:12px;object-fit:cover;aspect-ratio:3/4;background:#292438}
-.modal-info h2{margin:0 45px 8px 0}
-.modal-description{color:#c5bfd5;line-height:1.6;white-space:pre-wrap}
+.modal-card{width:min(750px,100%);max-height:90vh;overflow:auto;background:#171522;border:1px solid #40345e;border-radius:18px;padding:22px}
+.modal-close{float:right;background:#302841;color:white;padding:9px;border-radius:8px}
+.modal-content{display:grid;grid-template-columns:220px 1fr;gap:22px;margin-top:20px}
+.modal-cover{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.modal-description{white-space:pre-wrap;color:#c5bfd5;line-height:1.6}
 .countdown{margin-top:20px;padding:15px;background:#241a39;border:1px solid #59417e;border-radius:12px}
-.countdown-title{font-size:13px;color:#c7b6eb;margin-bottom:12px}
 .countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.countdown-unit{text-align:center;background:#151020;padding:12px 5px;border-radius:9px}
-.countdown-unit strong{display:block;font-size:clamp(18px,4vw,28px);color:#c6a8ff}
+.countdown-unit{text-align:center;background:#151020;padding:12px 4px;border-radius:9px}
+.countdown-unit strong{display:block;font-size:25px;color:#c6a8ff}
 .countdown-unit span{font-size:11px;color:#aaa5bd}
-@media(max-width:1050px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:720px){
-header{padding:0 15px}
-nav{display:none}
-main{padding:20px 15px}
-.content{grid-template-columns:1fr}
-.sidebar{display:flex;gap:15px;flex-wrap:wrap}
-.sidebar h3{width:100%}
-.games{grid-template-columns:repeat(2,minmax(0,1fr))}
-.hero{padding:25px}
-.header-right button{padding:9px;font-size:12px}
-}
-@media(max-width:520px){
-.modal-content{grid-template-columns:1fr}
-.modal-cover{max-height:230px;aspect-ratio:16/9}
-.modal-card{padding:16px}
-}
+@media(max-width:1000px){.games{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){main{padding:20px 14px}.games{grid-template-columns:repeat(2,1fr)}.modal-content{grid-template-columns:1fr}.modal-cover{max-height:220px;aspect-ratio:16/9}}
 @media(max-width:380px){.games{grid-template-columns:1fr}}
 </style>
 </head>
@@ -98,15 +62,13 @@ main{padding:20px 15px}
 <section id="auth">
  <div class="auth-card">
   <div class="logo">GAME<span>STATION</span></div>
-  <p class="subtitle" id="authSubtitle">Oyun dünyana xoş gəlmisən.</p>
-  <div id="authFields">
-   <input id="email" type="email" placeholder="Gmail / Email">
-   <input id="password" type="password" placeholder="Şifrə">
-  </div>
-  <button class="btn" id="emailBtn" onclick="emailAction()">Daxil ol</button>
-  <button class="btn secondary" onclick="googleLogin()">Google ilə davam et</button>
-  <div class="small"><span id="switchText">Hesabın yoxdur?</span> <a onclick="toggleAuth()" id="switchLink">Qeydiyyat</a></div>
-  <div class="error" id="authError"></div>
+  <p id="authSubtitle">Oyun dünyana xoş gəlmisən.</p>
+  <input id="email" type="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Şifrə">
+  <button class="btn full" id="emailBtn" onclick="emailAction()">Daxil ol</button>
+  <button class="btn secondary full" onclick="googleLogin()">Google ilə davam et</button>
+  <p class="muted"><span id="switchText">Hesabın yoxdur?</span> <a onclick="toggleAuth()" id="switchLink">Qeydiyyat</a></p>
+  <p id="authError" style="color:#ff8585"></p>
  </div>
 </section>
 
@@ -114,7 +76,6 @@ main{padding:20px 15px}
  <div class="lang-card">
   <div class="logo">GAME<span>STATION</span></div>
   <h2>Dil seç / Choose language</h2>
-  <p class="subtitle">İstifadə etmək istədiyin dili seç.</p>
   <button class="lang-option" onclick="chooseLanguage('az')">🇦🇿 Azərbaycan dili</button>
   <button class="lang-option" onclick="chooseLanguage('en')">🇬🇧 English</button>
   <button class="lang-option" onclick="chooseLanguage('ru')">🇷🇺 Русский</button>
@@ -124,64 +85,52 @@ main{padding:20px 15px}
 <section id="store" class="hidden">
  <header>
   <div class="logo">GAME<span>STATION</span></div>
-  <nav>
-   <a onclick="showAll()">Store</a>
-   <a onclick="showAll()">Games</a>
-   <a onclick="showAll()">Discover</a>
-  </nav>
   <div class="header-right">
    <button id="languageBtn" onclick="changeLanguage()">AZ</button>
-   <button id="accountBtn" onclick="logout()">Çıxış</button>
+   <button onclick="logout()">Çıxış</button>
   </div>
  </header>
  <main>
   <section class="hero">
-   <div>
-    <h1 id="heroTitle">Oyun dünyanı kəşf et.</h1>
-    <p id="heroText">Sevdiyin oyunlar, yeni macəralar və GameStation təcrübəsi bir yerdə.</p>
-   </div>
+   <h1 id="heroTitle">Oyun dünyanı kəşf et.</h1>
+   <p id="heroText">Sevdiyin oyunlar və yeni macəralar bir yerdə.</p>
   </section>
   <div class="section-head">
    <h2 id="gamesTitle">Bütün oyunlar</h2>
-   <input id="search" style="max-width:260px;margin:0" placeholder="Oyun axtar..." oninput="renderGames()">
+   <input id="search" style="max-width:260px" placeholder="Oyun axtar..." oninput="renderGames()">
   </div>
-  <div class="content">
-   <aside class="sidebar">
-    <h3 id="filterTitle">Kateqoriyalar</h3>
-    <span class="filter active" onclick="setCategory('all',this)" data-az="Hamısı" data-en="All games" data-ru="Все игры">Hamısı</span>
-    <span class="filter" onclick="setCategory('Action',this)">Action</span>
-    <span class="filter" onclick="setCategory('Adventure',this)">Adventure</span>
-    <span class="filter" onclick="setCategory('Sports',this)">Sports</span>
-    <span class="filter" onclick="setCategory('Racing',this)">Racing</span>
-    <span class="filter" onclick="setCategory('Other',this)">Other</span>
-   </aside>
-   <section class="games" id="gamesGrid">
-    <div class="empty">Oyunlar yüklənir...</div>
-   </section>
+  <div class="sidebar">
+   <span class="filter active" onclick="setCategory('all',this)">Hamısı</span>
+   <span class="filter" onclick="setCategory('Action',this)">Action</span>
+   <span class="filter" onclick="setCategory('Adventure',this)">Adventure</span>
+   <span class="filter" onclick="setCategory('Sports',this)">Sports</span>
+   <span class="filter" onclick="setCategory('Racing',this)">Racing</span>
+   <span class="filter" onclick="setCategory('Other',this)">Other</span>
   </div>
+  <section class="games" id="gamesGrid">
+   <div class="empty">Oyunlar yüklənir...</div>
+  </section>
  </main>
- <footer>© 2026 GameStation. All rights reserved.</footer>
+ <footer>© 2026 GameStation</footer>
 </section>
 
-<!-- Oyun məlumat pəncərəsi -->
 <div id="gameModal" onclick="if(event.target===this)closeGameDetails()">
  <div class="modal-card">
   <button class="modal-close" onclick="closeGameDetails()">✕</button>
   <div class="modal-content">
    <img id="modalCover" class="modal-cover" alt="">
-   <div class="modal-info">
+   <div>
     <h2 id="modalTitle"></h2>
-    <div class="category" id="modalCategory"></div>
-    <div class="price" id="modalPrice"></div>
+    <p class="muted" id="modalCategory"></p>
+    <h3 id="modalPrice"></h3>
     <p class="modal-description" id="modalDescription"></p>
-
     <div id="countdownBox" class="countdown hidden">
-     <div class="countdown-title" id="countdownTitle"></div>
+     <p id="countdownTitle"></p>
      <div class="countdown-grid">
-      <div class="countdown-unit"><strong id="cdDays">0</strong><span id="cdDaysLabel"></span></div>
-      <div class="countdown-unit"><strong id="cdHours">00</strong><span id="cdHoursLabel"></span></div>
-      <div class="countdown-unit"><strong id="cdMinutes">00</strong><span id="cdMinutesLabel"></span></div>
-      <div class="countdown-unit"><strong id="cdSeconds">00</strong><span id="cdSecondsLabel"></span></div>
+      <div class="countdown-unit"><strong id="cdDays">0</strong><span id="cdDaysLabel">Gün</span></div>
+      <div class="countdown-unit"><strong id="cdHours">00</strong><span id="cdHoursLabel">Saat</span></div>
+      <div class="countdown-unit"><strong id="cdMinutes">00</strong><span id="cdMinutesLabel">Dəqiqə</span></div>
+      <div class="countdown-unit"><strong id="cdSeconds">00</strong><span id="cdSecondsLabel">Saniyə</span></div>
      </div>
     </div>
    </div>
@@ -191,14 +140,8 @@ main{padding:20px 15px}
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {
- getAuth,GoogleAuthProvider,signInWithPopup,
- createUserWithEmailAndPassword,signInWithEmailAndPassword,
- onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {
- getFirestore,doc,setDoc,getDoc,collection,getDocs
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,collection,getDocs} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyAQCWw0CvjqlEa1VeAhGG4n7VjSa6tb42Q",
@@ -215,363 +158,139 @@ const auth=getAuth(app);
 const db=getFirestore(app);
 const provider=new GoogleAuthProvider();
 
-let isRegister=false;
-let currentUser=null;
-let currentLanguage="az";
-let games=[];
-let category="all";
-let countdownTimer=null;
+let isRegister=false,currentUser=null,currentLanguage="az",games=[],category="all",countdownTimer=null;
 
-const translations={
- az:{
-  subtitle:"Oyun dünyana xoş gəlmisən.",
-  login:"Daxil ol",register:"Qeydiyyat",
-  noAccount:"Hesabın yoxdur?",hasAccount:"Artıq hesabın var?",
-  hero:"Oyun dünyanı kəşf et.",
-  heroText:"Sevdiyin oyunlar, yeni macəralar və GameStation təcrübəsi bir yerdə.",
-  games:"Bütün oyunlar",categories:"Kateqoriyalar",
-  search:"Oyun axtar...",all:"Hamısı",logout:"Çıxış",
-  buy:"Ətraflı",empty:"Hələ oyun əlavə edilməyib.",
-  error:"Xəta baş verdi.",
-  countdown:"Oyunun çıxmasına qalan vaxt",
-  days:"Gün",hours:"Saat",minutes:"Dəqiqə",seconds:"Saniyə"
- },
- en:{
-  subtitle:"Welcome to your gaming world.",
-  login:"Sign in",register:"Create account",
-  noAccount:"Don't have an account?",hasAccount:"Already have an account?",
-  hero:"Discover your gaming world.",
-  heroText:"Your favorite games, new adventures and the GameStation experience in one place.",
-  games:"All games",categories:"Categories",
-  search:"Search games...",all:"All games",logout:"Sign out",
-  buy:"Details",empty:"No games have been added yet.",
-  error:"Something went wrong.",
-  countdown:"Time until release",
-  days:"Days",hours:"Hours",minutes:"Minutes",seconds:"Seconds"
- },
- ru:{
-  subtitle:"Добро пожаловать в мир игр.",
-  login:"Войти",register:"Регистрация",
-  noAccount:"Нет аккаунта?",hasAccount:"Уже есть аккаунт?",
-  hero:"Открой свой игровой мир.",
-  heroText:"Любимые игры и новые приключения в GameStation.",
-  games:"Все игры",categories:"Категории",
-  search:"Поиск игр...",all:"Все игры",logout:"Выйти",
-  buy:"Подробнее",empty:"Игр пока нет.",
-  error:"Произошла ошибка.",
-  countdown:"До выхода игры",
-  days:"Дней",hours:"Часов",minutes:"Минут",seconds:"Секунд"
- }
+const words={
+ az:{login:"Daxil ol",register:"Qeydiyyat",no:"Hesabın yoxdur?",yes:"Artıq hesabın var?",hero:"Oyun dünyanı kəşf et.",heroText:"Sevdiyin oyunlar və yeni macəralar bir yerdə.",games:"Bütün oyunlar",search:"Oyun axtar...",empty:"Hələ oyun əlavə edilməyib.",details:"Ətraflı",countdown:"Oyunun çıxmasına qalan vaxt",days:"Gün",hours:"Saat",minutes:"Dəqiqə",seconds:"Saniyə"},
+ en:{login:"Sign in",register:"Register",no:"Don't have an account?",yes:"Already have an account?",hero:"Discover your gaming world.",heroText:"Your favorite games and new adventures in one place.",games:"All games",search:"Search games...",empty:"No games added yet.",details:"Details",countdown:"Time until release",days:"Days",hours:"Hours",minutes:"Minutes",seconds:"Seconds"},
+ ru:{login:"Войти",register:"Регистрация",no:"Нет аккаунта?",yes:"Уже есть аккаунт?",hero:"Открой свой игровой мир.",heroText:"Любимые игры и новые приключения.",games:"Все игры",search:"Поиск игр...",empty:"Игр пока нет.",details:"Подробнее",countdown:"До выхода игры",days:"Дней",hours:"Часов",minutes:"Минут",seconds:"Секунд"}
 };
-
-function tr(key){
- return translations[currentLanguage][key]||key;
-}
+const tr=k=>words[currentLanguage][k]||k;
+const $=id=>document.getElementById(id);
 
 function show(id){
- ["auth","language","store"].forEach(x=>
-  document.getElementById(x).classList.add("hidden")
- );
- document.getElementById(id).classList.remove("hidden");
+ ["auth","language","store"].forEach(x=>$(x).classList.add("hidden"));
+ $(id).classList.remove("hidden");
 }
-
 window.toggleAuth=()=>{
  isRegister=!isRegister;
- document.getElementById("emailBtn").textContent=isRegister?tr("register"):tr("login");
- document.getElementById("switchText").textContent=isRegister?tr("hasAccount"):tr("noAccount");
- document.getElementById("switchLink").textContent=isRegister?tr("login"):tr("register");
- document.getElementById("authSubtitle").textContent=tr("subtitle");
- document.getElementById("authError").textContent="";
+ $("emailBtn").textContent=tr(isRegister?"register":"login");
+ $("switchText").textContent=tr(isRegister?"yes":"no");
+ $("switchLink").textContent=tr(isRegister?"login":"register");
+ $("authError").textContent="";
 };
-
 window.emailAction=async()=>{
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const error=document.getElementById("authError");
- error.textContent="";
-
- if(!email||!password){
-  error.textContent="Email və şifrəni daxil et.";
-  return;
- }
-
- if(password.length<6){
-  error.textContent="Şifrə ən azı 6 simvol olmalıdır.";
-  return;
- }
-
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||password.length<6){$("authError").textContent="Email və ən azı 6 simvolluq şifrə daxil et.";return;}
  try{
   if(isRegister){
-   const result=await createUserWithEmailAndPassword(auth,email,password);
-   await saveProfile(result.user);
-  }else{
-   await signInWithEmailAndPassword(auth,email,password);
-  }
- }catch(e){
-  error.textContent=readableError(e.code);
- }
+   const r=await createUserWithEmailAndPassword(auth,email,password);
+   await saveProfile(r.user);
+  }else await signInWithEmailAndPassword(auth,email,password);
+ }catch(e){$("authError").textContent="Giriş xətası: "+e.code;}
 };
-
 window.googleLogin=async()=>{
- document.getElementById("authError").textContent="";
- try{
-  const result=await signInWithPopup(auth,provider);
-  await saveProfile(result.user);
- }catch(e){
-  document.getElementById("authError").textContent=readableError(e.code);
- }
+ try{const r=await signInWithPopup(auth,provider);await saveProfile(r.user);}
+ catch(e){$("authError").textContent="Google xətası: "+e.code;}
 };
-
 async function saveProfile(user){
- const ref=doc(db,"users",user.uid);
- const snap=await getDoc(ref);
-
- if(!snap.exists()){
-  await setDoc(ref,{
-   email:user.email||"",
-   name:user.displayName||"",
-   createdAt:new Date().toISOString()
-  });
- }
+ const ref=doc(db,"users",user.uid),snap=await getDoc(ref);
+ if(!snap.exists())await setDoc(ref,{email:user.email||"",name:user.displayName||"",createdAt:new Date().toISOString()});
 }
-
-function readableError(code){
- const messages={
-  "auth/email-already-in-use":"Bu email artıq qeydiyyatdan keçib.",
-  "auth/invalid-email":"Email düzgün deyil.",
-  "auth/weak-password":"Şifrə çox zəifdir.",
-  "auth/invalid-credential":"Email və ya şifrə yanlışdır.",
-  "auth/popup-closed-by-user":"Google pəncərəsi bağlandı.",
-  "auth/unauthorized-domain":"Bu domen Firebase-də icazəli deyil."
- };
- return messages[code]||"Xəta: "+code;
-}
-
 onAuthStateChanged(auth,async user=>{
  currentUser=user;
-
- if(!user){
-  show("auth");
-  return;
- }
-
+ if(!user){show("auth");return;}
  try{
   const snap=await getDoc(doc(db,"users",user.uid));
-  const saved=snap.exists()?snap.data().language:null;
-
-  if(saved){
-   currentLanguage=saved;
-   openStore();
-  }else{
-   show("language");
-  }
- }catch(e){
-  show("language");
- }
+  const lang=snap.exists()?snap.data().language:null;
+  if(lang){currentLanguage=lang;openStore();}
+  else show("language");
+ }catch(e){show("language");}
 });
-
 window.chooseLanguage=async lang=>{
  currentLanguage=lang;
-
- if(currentUser){
-  await setDoc(doc(db,"users",currentUser.uid),{
-   language:lang
-  },{merge:true});
- }
-
+ if(currentUser)await setDoc(doc(db,"users",currentUser.uid),{language:lang},{merge:true});
  openStore();
 };
-
 function openStore(){
  show("store");
- updateLanguage();
+ $("languageBtn").textContent=currentLanguage.toUpperCase();
+ $("heroTitle").textContent=tr("hero");
+ $("heroText").textContent=tr("heroText");
+ $("gamesTitle").textContent=tr("games");
+ $("search").placeholder=tr("search");
  loadGames();
 }
-
-function updateLanguage(){
- document.getElementById("languageBtn").textContent=currentLanguage.toUpperCase();
- document.getElementById("accountBtn").textContent=tr("logout");
- document.getElementById("heroTitle").textContent=tr("hero");
- document.getElementById("heroText").textContent=tr("heroText");
- document.getElementById("gamesTitle").textContent=tr("games");
- document.getElementById("filterTitle").textContent=tr("categories");
- document.getElementById("search").placeholder=tr("search");
-}
-
 window.changeLanguage=()=>show("language");
 window.logout=()=>signOut(auth);
-window.showAll=()=>{
- category="all";
- renderGames();
-};
-
 window.setCategory=(value,el)=>{
  category=value;
- document.querySelectorAll(".filter").forEach(x=>
-  x.classList.remove("active")
- );
+ document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
  el.classList.add("active");
  renderGames();
 };
-
 async function loadGames(){
- const grid=document.getElementById("gamesGrid");
- grid.innerHTML='<div class="empty">Yüklənir...</div>';
-
+ $("gamesGrid").innerHTML='<div class="empty">Yüklənir...</div>';
  try{
   const snap=await getDocs(collection(db,"games"));
   games=snap.docs.map(d=>({id:d.id,...d.data()}));
   renderGames();
- }catch(e){
-  grid.innerHTML='<div class="empty">Oyunları yükləmək mümkün olmadı. Firestore Rules qaydalarını yoxla.</div>';
- }
+ }catch(e){$("gamesGrid").innerHTML='<div class="empty">Oyunları yükləmək mümkün olmadı.</div>';}
 }
-
 window.renderGames=()=>{
- const grid=document.getElementById("gamesGrid");
- const search=document.getElementById("search").value.toLowerCase();
-
- const filtered=games.filter(g=>{
-  const title=(g.title||g.name||"").toLowerCase();
-  const matchesSearch=title.includes(search);
-  const matchesCategory=category==="all"||
-   (g.category||"Other").toLowerCase()===category.toLowerCase();
-
-  return matchesSearch&&matchesCategory;
- });
-
- if(!filtered.length){
-  grid.innerHTML=`<div class="empty">${tr("empty")}</div>`;
-  return;
- }
-
- grid.innerHTML="";
-
- filtered.forEach(g=>{
-  const title=escapeHTML(g.title||g.name||"Untitled game");
-  const image=safeImage(g.imageUrl||g.image||"");
-  const price=Number(g.price||0);
-  const discount=Number(g.discount||0);
-  const finalPrice=discount>0?price*(1-discount/100):price;
-
+ const q=$("search").value.toLowerCase();
+ const list=games.filter(g=>(g.title||"").toLowerCase().includes(q)&&(category==="all"||(g.category||"Other").toLowerCase()===category.toLowerCase()));
+ const grid=$("gamesGrid");
+ grid.replaceChildren();
+ if(!list.length){grid.innerHTML=`<div class="empty">${tr("empty")}</div>`;return;}
+ list.forEach(g=>{
   const card=document.createElement("article");
   card.className="game";
-
-  card.innerHTML=`
-   <img class="cover" src="${image}" alt="${title}" onerror="this.style.opacity='.2'">
-   <div class="game-info">
-    <h3>${title}</h3>
-    <div class="category">${escapeHTML(g.category||"Game")}</div>
-    <div class="price">
-     ${finalPrice.toFixed(2)} $
-     ${discount>0?`<span class="old">${price.toFixed(2)} $</span>`:""}
-    </div>
-    <button class="buy">${tr("buy")}</button>
-   </div>
-  `;
-
-  card.querySelector("button").onclick=()=>openGameDetails(g);
-  grid.appendChild(card);
+  const img=document.createElement("img");
+  img.className="cover";img.src=g.imageUrl||"";img.alt=g.title||"Game";
+  const info=document.createElement("div");info.className="game-info";
+  const name=document.createElement("h3");name.textContent=g.title||"Game";
+  const cat=document.createElement("p");cat.className="muted";cat.textContent=g.category||"Other";
+  const price=document.createElement("p");price.className="price";
+  const p=Number(g.price||0),d=Number(g.discount||0);
+  price.textContent=(p*(1-d/100)).toFixed(2)+" $";
+  const btn=document.createElement("button");btn.className="buy";btn.textContent=tr("details");btn.onclick=()=>openGameDetails(g);
+  info.append(name,cat,price,btn);card.append(img,info);grid.append(card);
  });
 };
-
-/* Oyun detalları və geri sayım */
-window.openGameDetails=(g)=>{
- const title=g.title||g.name||"Untitled game";
- const price=Number(g.price||0);
- const discount=Number(g.discount||0);
- const finalPrice=discount>0?price*(1-discount/100):price;
-
- document.getElementById("modalTitle").textContent=title;
- document.getElementById("modalCategory").textContent=g.category||"Game";
- document.getElementById("modalPrice").textContent=finalPrice.toFixed(2)+" $";
- document.getElementById("modalDescription").textContent=g.description||"";
- document.getElementById("modalCover").src=safeImage(g.imageUrl||g.image||"");
-
- const modal=document.getElementById("gameModal");
- modal.classList.add("open");
-
- const countdownBox=document.getElementById("countdownBox");
- countdownBox.classList.add("hidden");
-
- if(countdownTimer){
-  clearInterval(countdownTimer);
-  countdownTimer=null;
- }
-
+window.openGameDetails=g=>{
+ $("modalTitle").textContent=g.title||"";
+ $("modalCategory").textContent=g.category||"";
+ const p=Number(g.price||0),d=Number(g.discount||0);
+ $("modalPrice").textContent=(p*(1-d/100)).toFixed(2)+" $";
+ $("modalDescription").textContent=g.description||"";
+ $("modalCover").src=g.imageUrl||"";
+ $("gameModal").classList.add("open");
+ $("countdownBox").classList.add("hidden");
+ if(countdownTimer)clearInterval(countdownTimer);
+ countdownTimer=null;
  const release=g.releaseAt?new Date(g.releaseAt).getTime():NaN;
-
- if(!Number.isFinite(release)||release<=Date.now()){
-  return;
- }
-
- document.getElementById("countdownTitle").textContent=tr("countdown");
-
- const labels=[
-  ["Days","days"],
-  ["Hours","hours"],
-  ["Minutes","minutes"],
-  ["Seconds","seconds"]
- ];
-
- labels.forEach(([id,key])=>{
-  document.getElementById("cd"+id+"Label").textContent=tr(key);
+ if(!Number.isFinite(release)||release<=Date.now())return;
+ $("countdownTitle").textContent=tr("countdown");
+ ["days","hours","minutes","seconds"].forEach(k=>{
+  $("cd"+k[0].toUpperCase()+k.slice(1)+"Label").textContent=tr(k);
  });
-
- countdownBox.classList.remove("hidden");
-
+ $("countdownBox").classList.remove("hidden");
  const update=()=>{
   const diff=release-Date.now();
-
-  if(diff<=0){
-   countdownBox.classList.add("hidden");
-   clearInterval(countdownTimer);
-   countdownTimer=null;
-   return;
-  }
-
-  const days=Math.floor(diff/86400000);
-  const hours=Math.floor(diff%86400000/3600000);
-  const minutes=Math.floor(diff%3600000/60000);
-  const seconds=Math.floor(diff%60000/1000);
-
-  document.getElementById("cdDays").textContent=days;
-  document.getElementById("cdHours").textContent=String(hours).padStart(2,"0");
-  document.getElementById("cdMinutes").textContent=String(minutes).padStart(2,"0");
-  document.getElementById("cdSeconds").textContent=String(seconds).padStart(2,"0");
+  if(diff<=0){$("countdownBox").classList.add("hidden");clearInterval(countdownTimer);countdownTimer=null;return;}
+  $("cdDays").textContent=Math.floor(diff/86400000);
+  $("cdHours").textContent=String(Math.floor(diff%86400000/3600000)).padStart(2,"0");
+  $("cdMinutes").textContent=String(Math.floor(diff%3600000/60000)).padStart(2,"0");
+  $("cdSeconds").textContent=String(Math.floor(diff%60000/1000)).padStart(2,"0");
  };
-
- update();
- countdownTimer=setInterval(update,1000);
+ update();countdownTimer=setInterval(update,1000);
 };
-
 window.closeGameDetails=()=>{
- document.getElementById("gameModal").classList.remove("open");
-
- if(countdownTimer){
-  clearInterval(countdownTimer);
-  countdownTimer=null;
- }
+ $("gameModal").classList.remove("open");
+ if(countdownTimer)clearInterval(countdownTimer);
+ countdownTimer=null;
 };
-
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
-}
-
-function safeImage(value){
- try{
-  const u=new URL(value);
-  return ["https:","http:"].includes(u.protocol)?escapeHTML(u.href):"";
- }catch{
-  return "";
- }
-}
 </script>
 </body>
 </html>
