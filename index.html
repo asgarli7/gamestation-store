@@ -57,8 +57,39 @@ main{max-width:1450px;margin:auto;padding:30px 5%}
 .buy{background:#7544db;color:white;padding:10px;border-radius:8px;width:100%;font-weight:bold}
 .empty{color:var(--muted);padding:30px;text-align:center;grid-column:1/-1}
 footer{padding:35px 5%;border-top:1px solid #292438;color:#898399;text-align:center;margin-top:50px}
+
+/* Oyun detalları */
+#gameModal{position:fixed;inset:0;z-index:20;background:#05040bdc;display:none;place-items:center;padding:18px}
+#gameModal.open{display:grid}
+.modal-card{width:min(760px,100%);max-height:90vh;overflow:auto;background:#171522;border:1px solid #40345e;border-radius:18px;padding:22px;position:relative}
+.modal-close{position:absolute;right:15px;top:12px;background:#30283f;color:white;border-radius:8px;padding:8px 12px}
+.modal-content{display:grid;grid-template-columns:minmax(130px,240px) 1fr;gap:22px;margin-top:22px}
+.modal-cover{width:100%;border-radius:12px;object-fit:cover;aspect-ratio:3/4;background:#292438}
+.modal-info h2{margin:0 45px 8px 0}
+.modal-description{color:#c5bfd5;line-height:1.6;white-space:pre-wrap}
+.countdown{margin-top:20px;padding:15px;background:#241a39;border:1px solid #59417e;border-radius:12px}
+.countdown-title{font-size:13px;color:#c7b6eb;margin-bottom:12px}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.countdown-unit{text-align:center;background:#151020;padding:12px 5px;border-radius:9px}
+.countdown-unit strong{display:block;font-size:clamp(18px,4vw,28px);color:#c6a8ff}
+.countdown-unit span{font-size:11px;color:#aaa5bd}
 @media(max-width:1050px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:720px){header{padding:0 15px}nav{display:none}main{padding:20px 15px}.content{grid-template-columns:1fr}.sidebar{display:flex;gap:15px;flex-wrap:wrap}.sidebar h3{width:100%}.games{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:25px}.header-right button{padding:9px;font-size:12px}}
+@media(max-width:720px){
+header{padding:0 15px}
+nav{display:none}
+main{padding:20px 15px}
+.content{grid-template-columns:1fr}
+.sidebar{display:flex;gap:15px;flex-wrap:wrap}
+.sidebar h3{width:100%}
+.games{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{padding:25px}
+.header-right button{padding:9px;font-size:12px}
+}
+@media(max-width:520px){
+.modal-content{grid-template-columns:1fr}
+.modal-cover{max-height:230px;aspect-ratio:16/9}
+.modal-card{padding:16px}
+}
 @media(max-width:380px){.games{grid-template-columns:1fr}}
 </style>
 </head>
@@ -132,6 +163,32 @@ footer{padding:35px 5%;border-top:1px solid #292438;color:#898399;text-align:cen
  <footer>© 2026 GameStation. All rights reserved.</footer>
 </section>
 
+<!-- Oyun məlumat pəncərəsi -->
+<div id="gameModal" onclick="if(event.target===this)closeGameDetails()">
+ <div class="modal-card">
+  <button class="modal-close" onclick="closeGameDetails()">✕</button>
+  <div class="modal-content">
+   <img id="modalCover" class="modal-cover" alt="">
+   <div class="modal-info">
+    <h2 id="modalTitle"></h2>
+    <div class="category" id="modalCategory"></div>
+    <div class="price" id="modalPrice"></div>
+    <p class="modal-description" id="modalDescription"></p>
+
+    <div id="countdownBox" class="countdown hidden">
+     <div class="countdown-title" id="countdownTitle"></div>
+     <div class="countdown-grid">
+      <div class="countdown-unit"><strong id="cdDays">0</strong><span id="cdDaysLabel"></span></div>
+      <div class="countdown-unit"><strong id="cdHours">00</strong><span id="cdHoursLabel"></span></div>
+      <div class="countdown-unit"><strong id="cdMinutes">00</strong><span id="cdMinutesLabel"></span></div>
+      <div class="countdown-unit"><strong id="cdSeconds">00</strong><span id="cdSecondsLabel"></span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
@@ -163,15 +220,60 @@ let currentUser=null;
 let currentLanguage="az";
 let games=[];
 let category="all";
+let countdownTimer=null;
 
 const translations={
- az:{subtitle:"Oyun dünyana xoş gəlmisən.",login:"Daxil ol",register:"Qeydiyyat",noAccount:"Hesabın yoxdur?",hasAccount:"Artıq hesabın var?",hero:"Oyun dünyanı kəşf et.",heroText:"Sevdiyin oyunlar, yeni macəralar və GameStation təcrübəsi bir yerdə.",games:"Bütün oyunlar",categories:"Kateqoriyalar",search:"Oyun axtar...",all:"Hamısı",logout:"Çıxış",buy:"Ətraflı",empty:"Hələ oyun əlavə edilməyib.",error:"Xəta baş verdi."},
- en:{subtitle:"Welcome to your gaming world.",login:"Sign in",register:"Create account",noAccount:"Don't have an account?",hasAccount:"Already have an account?",hero:"Discover your gaming world.",heroText:"Your favorite games, new adventures and the GameStation experience in one place.",games:"All games",categories:"Categories",search:"Search games...",all:"All games",logout:"Sign out",buy:"Details",empty:"No games have been added yet.",error:"Something went wrong."},
- ru:{subtitle:"Добро пожаловать в мир игр.",login:"Войти",register:"Регистрация",noAccount:"Нет аккаунта?",hasAccount:"Уже есть аккаунт?",hero:"Открой свой игровой мир.",heroText:"Любимые игры и новые приключения в GameStation.",games:"Все игры",categories:"Категории",search:"Поиск игр...",all:"Все игры",logout:"Выйти",buy:"Подробнее",empty:"Игр пока нет.",error:"Произошла ошибка."}
+ az:{
+  subtitle:"Oyun dünyana xoş gəlmisən.",
+  login:"Daxil ol",register:"Qeydiyyat",
+  noAccount:"Hesabın yoxdur?",hasAccount:"Artıq hesabın var?",
+  hero:"Oyun dünyanı kəşf et.",
+  heroText:"Sevdiyin oyunlar, yeni macəralar və GameStation təcrübəsi bir yerdə.",
+  games:"Bütün oyunlar",categories:"Kateqoriyalar",
+  search:"Oyun axtar...",all:"Hamısı",logout:"Çıxış",
+  buy:"Ətraflı",empty:"Hələ oyun əlavə edilməyib.",
+  error:"Xəta baş verdi.",
+  countdown:"Oyunun çıxmasına qalan vaxt",
+  days:"Gün",hours:"Saat",minutes:"Dəqiqə",seconds:"Saniyə"
+ },
+ en:{
+  subtitle:"Welcome to your gaming world.",
+  login:"Sign in",register:"Create account",
+  noAccount:"Don't have an account?",hasAccount:"Already have an account?",
+  hero:"Discover your gaming world.",
+  heroText:"Your favorite games, new adventures and the GameStation experience in one place.",
+  games:"All games",categories:"Categories",
+  search:"Search games...",all:"All games",logout:"Sign out",
+  buy:"Details",empty:"No games have been added yet.",
+  error:"Something went wrong.",
+  countdown:"Time until release",
+  days:"Days",hours:"Hours",minutes:"Minutes",seconds:"Seconds"
+ },
+ ru:{
+  subtitle:"Добро пожаловать в мир игр.",
+  login:"Войти",register:"Регистрация",
+  noAccount:"Нет аккаунта?",hasAccount:"Уже есть аккаунт?",
+  hero:"Открой свой игровой мир.",
+  heroText:"Любимые игры и новые приключения в GameStation.",
+  games:"Все игры",categories:"Категории",
+  search:"Поиск игр...",all:"Все игры",logout:"Выйти",
+  buy:"Подробнее",empty:"Игр пока нет.",
+  error:"Произошла ошибка.",
+  countdown:"До выхода игры",
+  days:"Дней",hours:"Часов",minutes:"Минут",seconds:"Секунд"
+ }
 };
 
-function tr(key){return translations[currentLanguage][key]||key}
-function show(id){["auth","language","store"].forEach(x=>document.getElementById(x).classList.add("hidden"));document.getElementById(id).classList.remove("hidden")}
+function tr(key){
+ return translations[currentLanguage][key]||key;
+}
+
+function show(id){
+ ["auth","language","store"].forEach(x=>
+  document.getElementById(x).classList.add("hidden")
+ );
+ document.getElementById(id).classList.remove("hidden");
+}
 
 window.toggleAuth=()=>{
  isRegister=!isRegister;
@@ -187,8 +289,17 @@ window.emailAction=async()=>{
  const password=document.getElementById("password").value;
  const error=document.getElementById("authError");
  error.textContent="";
- if(!email||!password){error.textContent="Email və şifrəni daxil et.";return}
- if(password.length<6){error.textContent="Şifrə ən azı 6 simvol olmalıdır.";return}
+
+ if(!email||!password){
+  error.textContent="Email və şifrəni daxil et.";
+  return;
+ }
+
+ if(password.length<6){
+  error.textContent="Şifrə ən azı 6 simvol olmalıdır.";
+  return;
+ }
+
  try{
   if(isRegister){
    const result=await createUserWithEmailAndPassword(auth,email,password);
@@ -196,7 +307,9 @@ window.emailAction=async()=>{
   }else{
    await signInWithEmailAndPassword(auth,email,password);
   }
- }catch(e){error.textContent=readableError(e.code)}
+ }catch(e){
+  error.textContent=readableError(e.code);
+ }
 };
 
 window.googleLogin=async()=>{
@@ -204,45 +317,68 @@ window.googleLogin=async()=>{
  try{
   const result=await signInWithPopup(auth,provider);
   await saveProfile(result.user);
- }catch(e){document.getElementById("authError").textContent=readableError(e.code)}
+ }catch(e){
+  document.getElementById("authError").textContent=readableError(e.code);
+ }
 };
 
 async function saveProfile(user){
  const ref=doc(db,"users",user.uid);
  const snap=await getDoc(ref);
+
  if(!snap.exists()){
-  await setDoc(ref,{email:user.email||"",name:user.displayName||"",createdAt:new Date().toISOString()});
+  await setDoc(ref,{
+   email:user.email||"",
+   name:user.displayName||"",
+   createdAt:new Date().toISOString()
+  });
  }
 }
 
 function readableError(code){
  const messages={
- "auth/email-already-in-use":"Bu email artıq qeydiyyatdan keçib.",
- "auth/invalid-email":"Email düzgün deyil.",
- "auth/weak-password":"Şifrə çox zəifdir.",
- "auth/invalid-credential":"Email və ya şifrə yanlışdır.",
- "auth/popup-closed-by-user":"Google pəncərəsi bağlandı.",
- "auth/unauthorized-domain":"Bu domen Firebase-də icazəli deyil."
+  "auth/email-already-in-use":"Bu email artıq qeydiyyatdan keçib.",
+  "auth/invalid-email":"Email düzgün deyil.",
+  "auth/weak-password":"Şifrə çox zəifdir.",
+  "auth/invalid-credential":"Email və ya şifrə yanlışdır.",
+  "auth/popup-closed-by-user":"Google pəncərəsi bağlandı.",
+  "auth/unauthorized-domain":"Bu domen Firebase-də icazəli deyil."
  };
  return messages[code]||"Xəta: "+code;
 }
 
 onAuthStateChanged(auth,async user=>{
  currentUser=user;
- if(!user){show("auth");return}
+
+ if(!user){
+  show("auth");
+  return;
+ }
+
  try{
   const snap=await getDoc(doc(db,"users",user.uid));
   const saved=snap.exists()?snap.data().language:null;
-  if(saved){currentLanguage=saved;openStore()}
-  else show("language");
- }catch(e){show("language")}
+
+  if(saved){
+   currentLanguage=saved;
+   openStore();
+  }else{
+   show("language");
+  }
+ }catch(e){
+  show("language");
+ }
 });
 
 window.chooseLanguage=async lang=>{
  currentLanguage=lang;
+
  if(currentUser){
-  await setDoc(doc(db,"users",currentUser.uid),{language:lang},{merge:true});
+  await setDoc(doc(db,"users",currentUser.uid),{
+   language:lang
+  },{merge:true});
  }
+
  openStore();
 };
 
@@ -264,11 +400,16 @@ function updateLanguage(){
 
 window.changeLanguage=()=>show("language");
 window.logout=()=>signOut(auth);
-window.showAll=()=>{category="all";renderGames()};
+window.showAll=()=>{
+ category="all";
+ renderGames();
+};
 
 window.setCategory=(value,el)=>{
  category=value;
- document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".filter").forEach(x=>
+  x.classList.remove("active")
+ );
  el.classList.add("active");
  renderGames();
 };
@@ -276,6 +417,7 @@ window.setCategory=(value,el)=>{
 async function loadGames(){
  const grid=document.getElementById("gamesGrid");
  grid.innerHTML='<div class="empty">Yüklənir...</div>';
+
  try{
   const snap=await getDocs(collection(db,"games"));
   games=snap.docs.map(d=>({id:d.id,...d.data()}));
@@ -288,43 +430,148 @@ async function loadGames(){
 window.renderGames=()=>{
  const grid=document.getElementById("gamesGrid");
  const search=document.getElementById("search").value.toLowerCase();
+
  const filtered=games.filter(g=>{
   const title=(g.title||g.name||"").toLowerCase();
   const matchesSearch=title.includes(search);
-  const matchesCategory=category==="all"||(g.category||"Other").toLowerCase()===category.toLowerCase();
+  const matchesCategory=category==="all"||
+   (g.category||"Other").toLowerCase()===category.toLowerCase();
+
   return matchesSearch&&matchesCategory;
  });
- if(!filtered.length){grid.innerHTML=`<div class="empty">${tr("empty")}</div>`;return}
+
+ if(!filtered.length){
+  grid.innerHTML=`<div class="empty">${tr("empty")}</div>`;
+  return;
+ }
+
  grid.innerHTML="";
+
  filtered.forEach(g=>{
   const title=escapeHTML(g.title||g.name||"Untitled game");
   const image=safeImage(g.imageUrl||g.image||"");
   const price=Number(g.price||0);
   const discount=Number(g.discount||0);
   const finalPrice=discount>0?price*(1-discount/100):price;
+
   const card=document.createElement("article");
   card.className="game";
+
   card.innerHTML=`
    <img class="cover" src="${image}" alt="${title}" onerror="this.style.opacity='.2'">
    <div class="game-info">
     <h3>${title}</h3>
     <div class="category">${escapeHTML(g.category||"Game")}</div>
-    <div class="price">${finalPrice.toFixed(2)} $ ${discount>0?`<span class="old">${price.toFixed(2)} $</span>`:""}</div>
+    <div class="price">
+     ${finalPrice.toFixed(2)} $
+     ${discount>0?`<span class="old">${price.toFixed(2)} $</span>`:""}
+    </div>
     <button class="buy">${tr("buy")}</button>
-   </div>`;
-  card.querySelector("button").onclick=()=>alert(g.description||title);
+   </div>
+  `;
+
+  card.querySelector("button").onclick=()=>openGameDetails(g);
   grid.appendChild(card);
  });
 };
 
+/* Oyun detalları və geri sayım */
+window.openGameDetails=(g)=>{
+ const title=g.title||g.name||"Untitled game";
+ const price=Number(g.price||0);
+ const discount=Number(g.discount||0);
+ const finalPrice=discount>0?price*(1-discount/100):price;
+
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalCategory").textContent=g.category||"Game";
+ document.getElementById("modalPrice").textContent=finalPrice.toFixed(2)+" $";
+ document.getElementById("modalDescription").textContent=g.description||"";
+ document.getElementById("modalCover").src=safeImage(g.imageUrl||g.image||"");
+
+ const modal=document.getElementById("gameModal");
+ modal.classList.add("open");
+
+ const countdownBox=document.getElementById("countdownBox");
+ countdownBox.classList.add("hidden");
+
+ if(countdownTimer){
+  clearInterval(countdownTimer);
+  countdownTimer=null;
+ }
+
+ const release=g.releaseAt?new Date(g.releaseAt).getTime():NaN;
+
+ if(!Number.isFinite(release)||release<=Date.now()){
+  return;
+ }
+
+ document.getElementById("countdownTitle").textContent=tr("countdown");
+
+ const labels=[
+  ["Days","days"],
+  ["Hours","hours"],
+  ["Minutes","minutes"],
+  ["Seconds","seconds"]
+ ];
+
+ labels.forEach(([id,key])=>{
+  document.getElementById("cd"+id+"Label").textContent=tr(key);
+ });
+
+ countdownBox.classList.remove("hidden");
+
+ const update=()=>{
+  const diff=release-Date.now();
+
+  if(diff<=0){
+   countdownBox.classList.add("hidden");
+   clearInterval(countdownTimer);
+   countdownTimer=null;
+   return;
+  }
+
+  const days=Math.floor(diff/86400000);
+  const hours=Math.floor(diff%86400000/3600000);
+  const minutes=Math.floor(diff%3600000/60000);
+  const seconds=Math.floor(diff%60000/1000);
+
+  document.getElementById("cdDays").textContent=days;
+  document.getElementById("cdHours").textContent=String(hours).padStart(2,"0");
+  document.getElementById("cdMinutes").textContent=String(minutes).padStart(2,"0");
+  document.getElementById("cdSeconds").textContent=String(seconds).padStart(2,"0");
+ };
+
+ update();
+ countdownTimer=setInterval(update,1000);
+};
+
+window.closeGameDetails=()=>{
+ document.getElementById("gameModal").classList.remove("open");
+
+ if(countdownTimer){
+  clearInterval(countdownTimer);
+  countdownTimer=null;
+ }
+};
+
 function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
 }
+
 function safeImage(value){
- try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?escapeHTML(u.href):""}
- catch{return ""}
+ try{
+  const u=new URL(value);
+  return ["https:","http:"].includes(u.protocol)?escapeHTML(u.href):"";
+ }catch{
+  return "";
+ }
 }
 </script>
 </body>
 </html>
-
